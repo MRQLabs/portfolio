@@ -8,6 +8,7 @@ import './styles.css';
 const MotionContext = createContext(true);
 const EASE = [0.22, 1, 0.36, 1];
 const categories = ['Semua', 'VFX', 'Film', '3D', 'Commercial', 'Full-Stack Development', 'Visual', 'Manipulation', 'Websites'];
+const skills = ['Laravel & React', 'JavaScript', 'Tailwind CSS', 'PHP', 'MySQL', 'Git & GitHub', 'Full-Stack Development', 'Web Development', 'CorelDRAW', 'CapCut', 'Desain Grafis'];
 const featured = ['Portal PPID Desa Merkawang', 'Website Aset ITB Tuban', 'Nguri Pasar – Kasir POS Warkop', 'Website Produk Sabun Sunny', 'Website SMK Sunnatunnur Senori', 'RuangAsmoro – Kado Digital'].map(key => archive.find(p => p.title === key)).filter(Boolean);
 const experiences = [];
 const certificates = [{
@@ -101,7 +102,7 @@ function Hero({ onProject }) {
     </motion.div>
     <motion.div className="hero-side" initial={enabled ? { opacity: 0, x: 30 } : false} animate={{ opacity: 1, x: 0 }} transition={{ duration: 1, delay: 0.55, ease: EASE }}>
       <div className="hero-manifesto"><span className="crosshair" aria-hidden="true">✳</span><p>Every frame.<br />A different feeling.</p></div>
-      <div className="hero-stats"><div><span className="display">3<span>+</span></span><p>TAHUN DI INDUSTRI<br/>KREATIF</p></div><div><span className="display">20<span>+</span></span><p>PROYEK<br/>TERCATAT</p></div><div className="hero-award-stat"><span className="display">19</span><p>SKILL<br/>TERCATAT</p></div><a href="https://github.com/rizqimr" target="_blank" rel="noopener noreferrer"><ArrowUpRight size={16}/><span>VIEW GITHUB</span></a></div>
+      <div className="hero-stats"><div><span className="display">3<span>+</span></span><p>TAHUN DI INDUSTRI<br/>KREATIF</p></div><div><span className="display">{archive.length}</span><p>PROYEK<br/>TERCANTUM</p></div><div className="hero-award-stat"><span className="display">{skills.length}</span><p>SKILL<br/>TERCANTUM</p></div><a href="https://github.com/rizqimr" target="_blank" rel="noopener noreferrer"><ArrowUpRight size={16}/><span>VIEW GITHUB</span></a></div>
     </motion.div>
     <div className="hero-bottom"><button className="reel-button" onClick={() => onProject(featured[0])}><span className="play-circle"><Play size={12} fill="currentColor" /></span>VIEW PROJECTS<span className="muted">VFX / CGI</span></button><span className="hero-scroll">SCROLL TO DISCOVER <ArrowDown size={13}/></span><span className="edition">SELECTED WORK / 2022–2026</span></div>
   </section>;
@@ -205,7 +206,7 @@ function About() {
   return <section id="about" className="about section-wrap" ref={ref}>
     <Reveal className="about-lead"><div><span className="eyebrow">02 / BEHIND THE FRAMES</span><h2 className="display">BUKAN SEKADAR VISUAL.<br/>TAPI CARA <span className="accent">BERCERITA.</span></h2></div><p>Saya Arizqiboy, full-stack developer dari Tuban. Saya membangun aplikasi web dengan Laravel dan React, menggunakan workflow modern berbantuan AI.</p></Reveal>
     <div className="studio-grid">
-      <Reveal className="education-panel"><h3 className="panel-heading">EDUCATION & SKILLS</h3><p className="eyebrow accent">PENDIDIKAN</p><div className="education-row"><strong>Sunan Drajat Vocational High School</strong><span>Lamongan</span></div><div className="education-row"><strong>Tuban Institute of Technology and Business</strong><span>Tuban</span></div><p className="eyebrow accent skills-heading">CREATIVE TOOLKIT</p><div className="skill-tags">{['Laravel & React', 'JavaScript', 'Tailwind CSS', 'PHP', 'MySQL', 'Git & GitHub', 'Full-Stack Development', 'Web Development', 'CorelDRAW', 'CapCut', 'Desain Grafis'].map(s => <span key={s}>{s}</span>)}</div><div className="software-row">{[].map(([file, name]) => <img key={file} src={`./Asset/svg/${file}.svg`} alt={name} title={name} loading="lazy" width="28" height="28"/>)}</div></Reveal>
+      <Reveal className="education-panel"><h3 className="panel-heading">EDUCATION & SKILLS</h3><p className="eyebrow accent">PENDIDIKAN</p><div className="education-row"><strong>Sunan Drajat Vocational High School</strong><span>Lamongan</span></div><div className="education-row"><strong>Tuban Institute of Technology and Business</strong><span>Tuban</span></div><p className="eyebrow accent skills-heading">CREATIVE TOOLKIT</p><div className="skill-tags">{skills.map(s => <span key={s}>{s}</span>)}</div><div className="software-row">{[].map(([file, name]) => <img key={file} src={`./Asset/svg/${file}.svg`} alt={name} title={name} loading="lazy" width="28" height="28"/>)}</div></Reveal>
       <div className="process-panel"><Reveal><h3 className="panel-heading">FROM IDEA TO FINAL FRAME</h3></Reveal><div className="process-list"><div className="process-track"><motion.div style={{ scaleY: enabled ? scrollYProgress : 1 }}/></div>{processSteps.map(([num, title, text], i) => <Reveal key={num} className="process-row" delay={i * 0.035}><span className="process-num display">{num}</span><span className="process-node"/><div><h4>{title}</h4><p>{text}</p></div></Reveal>)}</div></div>
       <Reveal className="quote-panel">
   <span className="quote-mark display">“</span>
