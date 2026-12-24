@@ -24,8 +24,7 @@ const certificates = [{
   title: 'Panitia Pengabdian kepada Masyarakat',
   event: 'Pemanfaatan AI dalam Pembelajaran Siswa SMK Manbail Futuh · ITB Tuban',
   year: '2026',
-  type: 'pdf',
-  image: './Asset/img/panitia6.pdf',
+  image: './Asset/img/panitia6.png',
 }];
 const awards = certificates;
 
