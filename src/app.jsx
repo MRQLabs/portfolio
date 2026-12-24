@@ -11,15 +11,17 @@ const categories = ['Semua', 'VFX', 'Film', '3D', 'Commercial', 'Full-Stack Deve
 const featured = ['Portal PPID Desa Merkawang', 'Website Aset ITB Tuban', 'Nguri Pasar – Kasir POS Warkop', 'Website Produk Sabun Sunny', 'Website SMK Sunnatunnur Senori', 'RuangAsmoro – Kado Digital'].map(key => archive.find(p => p.title === key)).filter(Boolean);
 const experiences = [];
 const certificates = [{
-  title: 'Juara 3 Lomba Desain Syal ITB Tuban',
+  title: 'Juara 3 Lomba Desain Syal',
+  event: 'Institut Teknologi dan Bisnis Tuban',
   year: '2025',
   image: './Asset/img/rizki.jpeg',
 }, {
-  title: 'Pelatihan Artificial Intelligence – Bisa.ai Academy',
+  title: 'Pelatihan Artificial Intelligence',
+  event: 'Bisa.ai Academy · Sertifikat penyelesaian',
   year: '2026',
   image: './Asset/img/506_M._RIZQI_MINAHUR_ROHMAN-1.png',
 }];
-const awards = [];
+const awards = certificates;
 
 function Reveal({ children, className = '', delay = 0, as = 'div' }) {
   const enabled = useContext(MotionContext);
@@ -157,21 +159,24 @@ function Awards({onProject}) {
       <h2 className="display">THE WORK.<br/><span className="accent">THE RECOGNITION.</span></h2>
       <div className="award-total">
         <svg viewBox="0 0 60 100" aria-hidden="true"><path d={laurelPath} fill="currentColor"/></svg>
-        <span className="display">—</span>
+        <span className="display">{awards.length}</span>
         <svg viewBox="0 0 60 100" aria-hidden="true"><g transform="translate(60 0) scale(-1 1)"><path d={laurelPath} fill="currentColor"/></g></svg>
-        <span className="award-total-label">AWARDS BELUM DICANTUMKAN</span>
+        <span className="award-total-label">SERTIFIKAT TERCANTUM</span>
       </div>
       <p>Cerita yang dibuat dengan sepenuh hati.<br/>Penghargaan yang jadi alasan untuk terus berkarya.</p>
-      <span className="text-link award-proof">BELUM ADA SERTIFIKAT TERCANTUM</span>
+      <span className="text-link award-proof">KLIK SERTIFIKAT UNTUK MELIHAT</span>
     </Reveal>
     <div className="recognition-list">
-      <div className="recognition-list-head"><span>SELECTED RECOGNITION</span><span>2020 – 2025</span></div>
+      <div className="recognition-list-head"><span>SELECTED RECOGNITION</span><span>2025 – 2026</span></div>
       <ol id="recognition-list">{awards.map((award,i)=><Reveal as="li" className={`recognition-row ${i>2?'additional-award':''}`} key={award.year} delay={i*.045}>
-        <span className="award-index">0{i+1}</span>
-        <div><h3>{award.title}</h3><p>{award.event}</p></div>
-        <span className="award-year display">{award.year}</span>
+        <button className="recognition-row-button" onClick={() => onProject({ ...award, type: 'image', media: award.image, category: 'Certificate', description: award.event })} aria-label={`Buka sertifikat ${award.title}`}>
+          <span className="award-index">0{i+1}</span>
+          <span className="recognition-row-copy"><h3>{award.title}</h3><span>{award.event}</span></span>
+          <span className="award-year display">{award.year}</span>
+          <ArrowUpRight size={18}/>
+        </button>
       </Reveal>)}</ol>
-      <button className="award-expand" aria-expanded={expanded} aria-controls="recognition-list" onClick={()=>setExpanded(v=>!v)}>{expanded?'Ringkas penghargaan':'Lihat penghargaan lainnya'}{expanded?<Minus size={16}/>:<Plus size={16}/>}</button>
+      {awards.length > 3 && <button className="award-expand" aria-expanded={expanded} aria-controls="recognition-list" onClick={()=>setExpanded(v=>!v)}>{expanded?'Ringkas penghargaan':'Lihat penghargaan lainnya'}{expanded?<Minus size={16}/>:<Plus size={16}/>}</button>}
     </div>
   </section>;
 }
