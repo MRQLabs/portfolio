@@ -14,6 +14,10 @@ const certificates = [{
   title: 'Juara 3 Lomba Desain Syal ITB Tuban',
   year: '2025',
   image: './Asset/img/rizki.jpeg',
+}, {
+  title: 'Pelatihan Artificial Intelligence – Bisa.ai Academy',
+  year: '2026',
+  image: './Asset/img/506_M._RIZQI_MINAHUR_ROHMAN-1.png',
 }];
 const awards = [];
 
