@@ -92,6 +92,8 @@ function Hero({ onProject }) {
   const portraitScale = useTransform(scrollYProgress, [0, 1], [1, 1.08]);
   const copyY = useTransform(scrollYProgress, [0, 1], [0, -55]);
   return <section id="home" className="hero" ref={ref}>
+    <motion.div className="hero-orb hero-orb-blue" aria-hidden="true" animate={enabled ? { x: [0, 24, -10, 0], y: [0, -24, 12, 0], scale: [1, 1.08, .96, 1] } : {}} transition={{ duration: 18, repeat: Infinity, ease: 'easeInOut' }}/>
+    <motion.div className="hero-orb hero-orb-violet" aria-hidden="true" animate={enabled ? { x: [0, -18, 14, 0], y: [0, 18, -16, 0], scale: [1, .94, 1.07, 1] } : {}} transition={{ duration: 22, repeat: Infinity, ease: 'easeInOut', delay: 1.5 }}/>
     <div className="hero-top"><span>FULL-STACK DEVELOPER<br/><span className="muted">LARAVEL / REACT</span></span><span className="availability"><i />AVAILABLE FOR COLLABORATION</span></div>
     <motion.div className="hero-title display" aria-hidden="true" style={enabled ? { y: titleY } : {}} initial={enabled ? { clipPath: 'inset(0 0 100% 0)' } : false} animate={{ clipPath: 'inset(0 0 0% 0)' }} transition={{ duration: 1.4, ease: EASE }}>PORTFOLIO</motion.div>
     <motion.div className="hero-portrait" style={enabled ? { y: portraitY, scale: portraitScale } : {}} initial={enabled ? { opacity: 0 } : false} animate={{ opacity: 1 }} transition={{ duration: 1.2, delay: 0.2 }}><img src="./Asset/img/arizqiboy-portrait.png" alt="Foto profil Arizqiboy" width="960" height="600" fetchPriority="high" /></motion.div>
