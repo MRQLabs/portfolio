@@ -15,17 +15,17 @@ const certificates = [{
   title: 'Juara 3 Lomba Desain Syal',
   event: 'Institut Teknologi dan Bisnis Tuban',
   year: '2025',
-  image: './Asset/img/rizki.jpeg',
+  image: './Asset/img/rizki.webp',
 }, {
   title: 'Pelatihan Artificial Intelligence',
   event: 'Bisa.ai Academy · Sertifikat penyelesaian',
   year: '2026',
-  image: './Asset/img/506_M._RIZQI_MINAHUR_ROHMAN-1.png',
+  image: './Asset/img/506_M._RIZQI_MINAHUR_ROHMAN-1.webp',
 }, {
   title: 'Panitia Pengabdian kepada Masyarakat',
   event: 'Pemanfaatan AI dalam Pembelajaran Siswa SMK Manbail Futuh · ITB Tuban',
   year: '2026',
-  image: './Asset/img/panitia6.png',
+  image: './Asset/img/panitia6.webp',
 }];
 const awards = certificates;
 
@@ -45,7 +45,7 @@ function MediaImage({ src, alt, className = '', priority = false, ...props }) {
   }, [src]);
   return <span className={`media-image ${state} ${className}`}>
     {state === 'error' && <span className="image-fallback"><span className="display">R.</span><span>Pratinjau tidak tersedia</span></span>}
-    <img ref={imgRef} src={src} alt={alt} loading={priority ? 'eager' : 'lazy'} fetchPriority={priority ? 'high' : 'auto'} width="960" height="600" onLoad={() => setState('loaded')} onError={e => {
+    <img ref={imgRef} src={src} alt={alt} loading={priority ? 'eager' : 'lazy'} decoding="async" fetchPriority={priority ? 'high' : 'auto'} width="960" height="600" onLoad={() => setState('loaded')} onError={e => {
       if (e.currentTarget.src.includes('maxresdefault.jpg')) e.currentTarget.src = e.currentTarget.src.replace('maxresdefault.jpg', 'hqdefault.jpg');
       else setState('error');
     }} {...props} />
@@ -121,7 +121,7 @@ function Hero({ onProject }) {
     <FloatingButterfly />
     <div className="hero-top"><span>FULL-STACK DEVELOPER<br/><span className="muted">LARAVEL / REACT</span></span><span className="availability"><i />AVAILABLE FOR COLLABORATION</span></div>
     <motion.div className="hero-title display" aria-hidden="true" style={enabled ? { y: titleY } : {}} initial={enabled ? { clipPath: 'inset(0 0 100% 0)' } : false} animate={{ clipPath: 'inset(0 0 0% 0)' }} transition={{ duration: 1.4, ease: EASE }}>PORTFOLIO</motion.div>
-    <motion.div className="hero-portrait" style={enabled ? { y: portraitY, scale: portraitScale } : {}} initial={enabled ? { opacity: 0 } : false} animate={{ opacity: 1 }} transition={{ duration: 1.2, delay: 0.2 }}><img src="./Asset/img/arizqiboy-portrait.png" alt="Foto profil Arizqiboy" width="960" height="600" fetchPriority="high" /></motion.div>
+    <motion.div className="hero-portrait" style={enabled ? { y: portraitY, scale: portraitScale } : {}} initial={enabled ? { opacity: 0 } : false} animate={{ opacity: 1 }} transition={{ duration: 1.2, delay: 0.2 }}><img src="./Asset/img/arizqiboy-portrait.webp" decoding="async" alt="Foto profil Arizqiboy" width="960" height="600" fetchPriority="high" /></motion.div>
     <motion.div className="hero-intro" style={enabled ? { y: copyY } : {}} initial={enabled ? { opacity: 0, x: -35 } : false} animate={{ opacity: 1, x: 0 }} transition={{ duration: 0.9, delay: 0.35, ease: EASE }}>
       <p className="handwriting">Hello, I’m</p><h1 className="display">M. Rizqi M.R<span>.</span></h1><p className="hero-role">FULL-STACK<br />DEVELOPER</p><p className="hero-description">AI-assisted web developer.<br />Membangun produk digital yang rapi, fungsional, dan nyaman digunakan.</p>
       <Magnetic href="#portfolio" className="primary-link">Lihat karya saya <ArrowDown size={17}/></Magnetic>
@@ -150,7 +150,7 @@ function ProjectCard({ project, index, onOpen }) {
 function BrandStrip() {
   return <Reveal className="brand-section">
     <div className="brand-heading"><p>BEEN PART OF<br/><strong>THE BIGGER PICTURE.</strong></p></div>
-    <figure className="brand-photo"><img src="./Asset/img/foto1.png" alt="Kolase kegiatan KKN Desa Merkawang dan peluncuran website PPID" loading="lazy" /></figure>
+    <figure className="brand-photo"><img src="./Asset/img/foto1.webp" alt="Kolase kegiatan KKN Desa Merkawang dan peluncuran website PPID" loading="lazy" /></figure>
   </Reveal>;
 }
 
