@@ -123,7 +123,7 @@ function Hero({ onProject }) {
     <motion.div className="hero-title display" aria-hidden="true" style={enabled ? { y: titleY } : {}} initial={enabled ? { clipPath: 'inset(0 0 100% 0)' } : false} animate={{ clipPath: 'inset(0 0 0% 0)' }} transition={{ duration: 1.4, ease: EASE }}>PORTFOLIO</motion.div>
     <motion.div className="hero-portrait" style={enabled ? { y: portraitY, scale: portraitScale } : {}} initial={enabled ? { opacity: 0 } : false} animate={{ opacity: 1 }} transition={{ duration: 1.2, delay: 0.2 }}><img src="./Asset/img/arizqiboy-portrait.png" alt="Foto profil Arizqiboy" width="960" height="600" fetchPriority="high" /></motion.div>
     <motion.div className="hero-intro" style={enabled ? { y: copyY } : {}} initial={enabled ? { opacity: 0, x: -35 } : false} animate={{ opacity: 1, x: 0 }} transition={{ duration: 0.9, delay: 0.35, ease: EASE }}>
-      <p className="handwriting">Hello, I’m</p><h1 className="display">M. Rizqi Minahur R.<span>.</span></h1><p className="hero-role">FULL-STACK<br />DEVELOPER</p><p className="hero-description">AI-assisted web developer.<br />Membangun produk digital yang rapi, fungsional, dan nyaman digunakan.</p>
+      <p className="handwriting">Hello, I’m</p><h1 className="display">M. Rizqi M.R<span>.</span></h1><p className="hero-role">FULL-STACK<br />DEVELOPER</p><p className="hero-description">AI-assisted web developer.<br />Membangun produk digital yang rapi, fungsional, dan nyaman digunakan.</p>
       <Magnetic href="#portfolio" className="primary-link">Lihat karya saya <ArrowDown size={17}/></Magnetic>
       <span className="hero-location"><MapPin size={12} /> TUBAN, INDONESIA</span>
     </motion.div>
