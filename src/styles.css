@@ -34,16 +34,16 @@ body{min-width:0}
 .hero-stats{background:linear-gradient(90deg,#080b18b8,#080b18e8);padding-inline:12px;margin-left:-12px;margin-right:-12px}
 @media(max-width:600px){.hero-title{font-size:23.8vw}.hero-side{bottom:285px}}
 @media(max-width:370px){.hero-side{bottom:280px}}
-.butterfly-flight{position:absolute;left:3%;top:19%;z-index:2;width:clamp(54px,6vw,82px);height:auto;pointer-events:none;filter:drop-shadow(0 4px 16px rgba(250,204,21,.38));will-change:transform}
+.butterfly-flight{position:absolute;left:3%;top:19%;z-index:2;width:clamp(32px,3.8vw,48px);height:auto;pointer-events:none;filter:drop-shadow(0 4px 16px rgba(250,204,21,.38));will-change:transform}
 .butterfly-flight img{display:block;width:100%;height:auto;overflow:visible}
 .butterfly-sparkle-trail{position:absolute;inset:0;z-index:0;pointer-events:none}
 .butterfly-sparkle{position:absolute;display:block;width:5px;height:5px;border-radius:50%;background:#e0e7ff;box-shadow:0 0 9px 2px rgba(191,219,254,.8),0 0 20px rgba(167,139,250,.48)}
 .butterfly-sparkle.sparkle-1{width:4px;height:4px;background:#c4b5fd;box-shadow:0 0 8px 2px rgba(196,181,253,.75)}
 .butterfly-sparkle.sparkle-2{width:3px;height:3px;background:#fde68a;box-shadow:0 0 8px 2px rgba(253,230,138,.65)}
 .butterfly-flight>img{position:relative;z-index:1}
-.jellyfish-float{position:absolute;right:5%;top:38%;z-index:4;width:clamp(64px,7vw,88px);pointer-events:none;filter:drop-shadow(0 0 13px rgba(192,132,252,.52)) drop-shadow(0 8px 24px rgba(96,165,250,.34));will-change:transform}
+.jellyfish-float{position:absolute;right:5%;top:38%;z-index:4;width:clamp(42px,4.8vw,58px);pointer-events:none;filter:drop-shadow(0 0 13px rgba(192,132,252,.52)) drop-shadow(0 8px 24px rgba(96,165,250,.34));will-change:transform}
 .jellyfish-float img{display:block;width:100%;height:auto}
-@media(max-width:600px){.butterfly-flight{top:17%;width:48px}.jellyfish-float{right:5%;top:39%;width:68px}}
+@media(max-width:600px){.butterfly-flight{top:17%;width:30px}.jellyfish-float{right:5%;top:39%;width:40px}}
 .hero-portrait img{filter:grayscale(1) contrast(1.08)}
 @media(max-width:600px){
   .about .studio-grid{gap:0}
