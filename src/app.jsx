@@ -1,7 +1,7 @@
 ﻿import React, { useState, useEffect, useRef, useContext, createContext } from 'react';
 import { createRoot } from 'react-dom/client';
 import { motion, AnimatePresence, MotionConfig, useScroll, useTransform, useSpring, useReducedMotion, useMotionValueEvent } from 'framer-motion';
-import { ArrowUpRight, ArrowDown, ArrowRight, Play, X, Menu, Mail, Phone, MapPin, Github, Linkedin, Download, Pause, Search, Plus, Minus, ChevronLeft, ChevronRight, ExternalLink } from 'lucide-react';
+import { ArrowUpRight, ArrowDown, ArrowRight, Play, X, Menu, Mail, MapPin, Github, Linkedin, Download, Pause, Search, Plus, Minus, ChevronLeft, ChevronRight, ExternalLink } from 'lucide-react';
 import archive from './data/projects.json';
 import './styles.css';
 
@@ -246,7 +246,7 @@ function About() {
   return <section id="about" className="about section-wrap" ref={ref}>
     <Reveal className="about-lead"><div><span className="eyebrow">02 / BEHIND THE FRAMES</span><h2 className="display">BUKAN SEKADAR VISUAL.<br/>TAPI CARA <span className="accent">BERCERITA.</span></h2></div><p>Saya Arizqiboy, full-stack developer dari Tuban. Saya membangun aplikasi web dengan Laravel dan React, menggunakan workflow modern berbantuan AI.</p></Reveal>
     <div className="studio-grid">
-      <Reveal className="education-panel"><h3 className="panel-heading">EDUCATION & SKILLS</h3><p className="eyebrow accent">PENDIDIKAN</p><div className="education-row"><strong>Sunan Drajat Vocational High School</strong><span>Lamongan</span></div><div className="education-row"><strong>Tuban Institute of Technology and Business</strong><span>Tuban</span></div><p className="eyebrow accent skills-heading">CREATIVE TOOLKIT</p><div className="skill-tags">{skills.map(s => <span key={s}>{s}</span>)}</div><div className="software-row">{[].map(([file, name]) => <img key={file} src={`./Asset/svg/${file}.svg`} alt={name} title={name} loading="lazy" width="28" height="28"/>)}</div></Reveal>
+      <Reveal className="education-panel"><h3 className="panel-heading">EDUCATION & SKILLS</h3><p className="eyebrow accent">PENDIDIKAN</p><div className="education-row"><strong>Sunan Drajat Vocational High School</strong><span>Lamongan</span></div><div className="education-row"><strong>Tuban Institute of Technology and Business</strong><span>Tuban</span></div><p className="eyebrow accent skills-heading">CREATIVE TOOLKIT</p><div className="skill-tags">{skills.map(s => <span key={s}>{s}</span>)}</div></Reveal>
       <div className="process-panel"><Reveal><h3 className="panel-heading">FROM IDEA TO FINAL FRAME</h3></Reveal><div className="process-list"><div className="process-track"><motion.div style={{ scaleY: enabled ? scrollYProgress : 1 }}/></div>{processSteps.map(([num, title, text], i) => <Reveal key={num} className="process-row" delay={i * 0.035}><span className="process-num display">{num}</span><span className="process-node"/><div><h4>{title}</h4><p>{text}</p></div></Reveal>)}</div></div>
       <Reveal className="quote-panel">
   <span className="quote-mark display">“</span>
